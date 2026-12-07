@@ -1,10 +1,18 @@
 
 import express from "express";
+import authRoutes from "./routes/auth_routes";
+import cookieParser from "cookie-parser";
+import usersRoutes from "./routes/users_routes";
+import employersRoutes from "./routes/employers_routes";
 
 const app = express();
 
 // Middleware
 app.use(express.json());
+app.use(cookieParser());
+app.use("/api/auth", authRoutes);
+app.use("/api/users", usersRoutes);
+app.use("/api/employers", employersRoutes);
 
 // First route
 app.get("/", (req, res) => {
