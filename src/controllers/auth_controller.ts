@@ -36,7 +36,6 @@ export const loginController = async (req: Request, res: Response) => {
     const { email, password } = req.body;
 
     const { user, token } = await login(email, password);
-
     // Set the token in an HTTP-only cookie
     res.cookie("token", token, {
       httpOnly: true,
