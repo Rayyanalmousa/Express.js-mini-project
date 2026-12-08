@@ -3,9 +3,9 @@ import { Request, Response, NextFunction } from "express";
 
 // Middleware to validate job data before sending it to the controller
 export const validateJob = (
-  req: Request,
-  res: Response,
-  next: NextFunction
+  req: Request,// information coming from the clien
+  res: Response,// what we send back to the client
+  next: NextFunction// allows us to continue to the next middleware or controller
 ) => {
   const {
     title,
@@ -16,7 +16,7 @@ export const validateJob = (
     status,
     company_id,
     category_id,
-  } = req.body;
+  } = req.body;//contains the data sent by the client
 
   // Check if the job title is provided and is not empty
   if (!title || typeof title !== "string" || title.trim() === "") {
@@ -43,8 +43,8 @@ export const validateJob = (
     salary !== undefined &&
     salary !== null &&
     (salary === "" ||
-      !Number.isFinite(Number(salary)) ||
-      Number(salary) < 0)
+      !Number.isFinite(Number(salary)) ||//rejects invalid numbers such as NaN and Infinity
+      Number(salary) < 0)//converts a numeric string into a number
   ) {
     return res.status(400).json({
       message: "Salary must be a valid non-negative number",
@@ -77,7 +77,7 @@ export const validateJob = (
     });
   }
 
-  next();
+  next();// continue to the next controller
 };
 
 // Middleware to validate job search, filter, and pagination parameters
@@ -93,9 +93,9 @@ export const validateJobQuery = (
     category_id,
     sortBy,
     order,
-  } = req.query;
+  } = req.query;// contains values from the URL after ?
 
-  // Check page and limit
+  // Check page and limit     
   for (const [name, value] of Object.entries({ page, limit })) {
     if (
       value !== undefined &&
@@ -108,7 +108,7 @@ export const validateJobQuery = (
     }
   }
 
-  // Check company_id and category_id filters
+  // Check company_id and category_id filters  Object.entries() lets us validate both fields using one loop
   for (const [name, value] of Object.entries({ company_id, category_id })) {
     if (
       value !== undefined &&
@@ -124,6 +124,7 @@ export const validateJobQuery = (
   // Check allowed sorting columns
   if (
     sortBy !== undefined &&
+    // allowing only three sorting columns
     !["id", "title", "salary"].includes(String(sortBy))
   ) {
     return res.status(400).json({

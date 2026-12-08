@@ -1,10 +1,10 @@
-
+//database connection
 import pool from "../config/database";
 
 // Get all jobs with pagination, search, filtering, and sorting
 export const getAllJobs = async (req: any) => {
   const {
-    page = 1,
+    page = 1,  //
     limit = 10,
     search,
     company_id,
@@ -16,13 +16,13 @@ export const getAllJobs = async (req: any) => {
     order = "ASC",
   } = req.query;
 
-  let query = "SELECT * FROM jobs WHERE 1=1";
-  let countQuery = "SELECT COUNT(*) FROM jobs WHERE 1=1";
-  const values: any[] = [];
+  let query = "SELECT * FROM jobs WHERE 1=1";// Retrieves job records
+  let countQuery = "SELECT COUNT(*) FROM jobs WHERE 1=1";// Counts how many jobs match our filters
+  const values: any[] = [];// stores values passed safely into our SQL query
 
   // Search jobs by title or description
   if (search) {
-    values.push(`%${search}%`);
+    values.push(`%${search}%`);   //ILIIKE is case-insensitive
     query += ` AND (title ILIKE $${values.length} OR description ILIKE $${values.length})`;
     countQuery += ` AND (title ILIKE $${values.length} OR description ILIKE $${values.length})`;
   }
@@ -82,7 +82,7 @@ export const getAllJobs = async (req: any) => {
   query += ` LIMIT $${values.length + 1} OFFSET $${values.length + 2}`;
 
   // Execute queries
-  const jobs = await pool.query(query, [...values, pageLimit, offset]);
+  const jobs = await pool.query(query, [...values, pageLimit, offset]);//retrieve requested jobs
   const count = await pool.query(countQuery, values);
 
   return {
@@ -132,7 +132,7 @@ export const createJob = async (job: any) => {
     `INSERT INTO jobs
     (title, description, salary, location, job_type, status, company_id, category_id)
     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-    RETURNING *`,
+    RETURNING *`,//It tells PostgreSQL to return the newly inserted record, including its generated ID.
     [
       job.title,
       job.description,
@@ -145,7 +145,7 @@ export const createJob = async (job: any) => {
     ]
   );
 
-  return result.rows[0];
+  return result.rows[0];// Returns the created job to the controller.
 };
 
 // Update an existing job

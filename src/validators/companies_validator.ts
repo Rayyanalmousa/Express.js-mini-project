@@ -26,15 +26,14 @@ export const validateCompany = (
     });
   }
 
-  // Description is NUMERIC(10,0) in our database
+  // Description is text in our database
   if (
     description !== undefined &&
     description !== null &&
-    description !== "" &&
-    !Number.isFinite(Number(description))
+    typeof description !== "string"
   ) {
     return res.status(400).json({
-      message: "Description must be a number",
+      message: "Description must be a string",
     });
   }
 

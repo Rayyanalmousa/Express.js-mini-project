@@ -23,7 +23,7 @@ export const getCompanyById = async (id: number) => {
 // Create a new company
 export const createCompany = async (
   name: string,
-  description: number | null,
+  description: string | null,
   employer_id: number
 ) => {
   // Check if the employer exists
@@ -51,7 +51,7 @@ export const createCompany = async (
 export const updateCompany = async (
   id: number,
   name: string,
-  description: number | null,
+  description: string | null,
   employer_id: number
 ) => {
   // Check if the employer exists

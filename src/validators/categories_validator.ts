@@ -17,6 +17,6 @@ export const validateCategory = (
       message: "Category name is required",
     });
   }
-
+  //If validation passes, the request continues to the controller
   next();
 };

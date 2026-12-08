@@ -1,7 +1,7 @@
 
 import { Request, Response } from "express";
 import {
-  getAllJobs,
+  getAllJobs,//these are 5 service functions that perform the actual database operations
   getJobById,
   createJob,
   updateJob,
@@ -11,9 +11,9 @@ import {
 // Get all jobs with pagination, search, filtering, and sorting
 export const getJobs = async (req: Request, res: Response) => {
   try {
-    const result = await getAllJobs(req);
+    const result = await getAllJobs(req);//call the service function to get all jobs with the request parameters
 
-    res.status(200).json(result);
+    res.status(200).json(result);//
   } catch (error) {
     res.status(500).json({
       message: "Error retrieving jobs",
@@ -24,7 +24,7 @@ export const getJobs = async (req: Request, res: Response) => {
 // Get one job by ID
 export const getJob = async (req: Request, res: Response) => {
   try {
-    const id = Number(req.params.id);
+    const id = Number(req.params.id);// Gets the ID from the URL and converts it into a number
 
     // Check if the ID is valid
     if (!Number.isInteger(id) || id <= 0) {
@@ -81,7 +81,7 @@ export const addJob = async (req: Request, res: Response) => {
 // Update an existing job
 export const editJob = async (req: Request, res: Response) => {
   try {
-    const id = Number(req.params.id);
+    const id = Number(req.params.id);//gets the job ID from the URL and converts it into a number
 
     // Check if the ID is valid
     if (!Number.isInteger(id) || id <= 0) {

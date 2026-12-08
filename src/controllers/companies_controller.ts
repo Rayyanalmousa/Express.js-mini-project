@@ -26,7 +26,6 @@ export const getCompany = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
 
-    // Check if the ID is valid
     if (!Number.isInteger(id) || id <= 0) {
       return res.status(400).json({
         message: "Invalid company ID",
@@ -35,7 +34,6 @@ export const getCompany = async (req: Request, res: Response) => {
 
     const company = await getCompanyById(id);
 
-    // Check if the company exists
     if (!company) {
       return res.status(404).json({
         message: "Company not found",
@@ -57,7 +55,7 @@ export const addCompany = async (req: Request, res: Response) => {
 
     const company = await createCompany(
       name,
-      description === undefined || description === "" ? null : Number(description),
+      description || null,
       Number(employer_id)
     );
 
@@ -66,7 +64,6 @@ export const addCompany = async (req: Request, res: Response) => {
       company,
     });
   } catch (error) {
-    // Handle the case where the employer does not exist
     if (error instanceof Error && error.message === "Employer not found") {
       return res.status(400).json({
         message: error.message,
@@ -85,7 +82,6 @@ export const editCompany = async (req: Request, res: Response) => {
     const id = Number(req.params.id);
     const { name, description, employer_id } = req.body;
 
-    // Check if the ID is valid
     if (!Number.isInteger(id) || id <= 0) {
       return res.status(400).json({
         message: "Invalid company ID",
@@ -95,11 +91,10 @@ export const editCompany = async (req: Request, res: Response) => {
     const company = await updateCompany(
       id,
       name,
-      description === undefined || description === "" ? null : Number(description),
+      description || null,
       Number(employer_id)
     );
 
-    // Check if the company exists
     if (!company) {
       return res.status(404).json({
         message: "Company not found",
@@ -128,7 +123,6 @@ export const removeCompany = async (req: Request, res: Response) => {
   try {
     const id = Number(req.params.id);
 
-    // Check if the ID is valid
     if (!Number.isInteger(id) || id <= 0) {
       return res.status(400).json({
         message: "Invalid company ID",
@@ -137,7 +131,6 @@ export const removeCompany = async (req: Request, res: Response) => {
 
     const company = await deleteCompany(id);
 
-    // Check if the company exists
     if (!company) {
       return res.status(404).json({
         message: "Company not found",
