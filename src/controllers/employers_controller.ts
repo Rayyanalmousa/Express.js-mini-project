@@ -1,12 +1,12 @@
 
 import { Request, Response } from "express";
 
-import {
-  getAllEmployers,
-  getEmployerById,
-  updateEmployer,
-  deleteEmployer
-} from "../services/employers_services";
+import {  getAllEmployers,getEmployerById,  updateEmployer,deleteEmployer} from "../services/employers_services";
+
+
+  
+  
+
 
 // Get all employers
 export const getAllEmployersController = async (
@@ -14,7 +14,7 @@ export const getAllEmployersController = async (
   res: Response
 ) => {
   try {
-    const page = Number(req.query.page) || 1;
+    const page = Number(req.query.page) || 1;     //pagination 
     const limit = Number(req.query.limit) || 10;
 
     if (page < 1 || limit < 1) {

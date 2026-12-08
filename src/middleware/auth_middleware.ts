@@ -5,18 +5,10 @@ import jwt from "jsonwebtoken";
 
 // Define the authenticated request
 export interface AuthRequest extends Request {
-  user?: {
-    id: number;
-    role: string;
-  };
-}
-
+  user?: {id: number; role: string; };
+ }   
 // Authentication Middleware
-export const authMiddleware = (
-  req: AuthRequest,
-  res: Response,
-  next: NextFunction
-) => {
+export const authMiddleware = (req: AuthRequest,res: Response, next: NextFunction) => {
   try {
     // Get token from cookie
     const token = req.cookies?.token;
