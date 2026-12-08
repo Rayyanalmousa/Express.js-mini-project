@@ -1,16 +1,29 @@
-import { Pool } from "pg";
-import dotenv from "dotenv";
+import {Pool} from 'pg'; // Import the Pool class from the 'pg' module for PostgreSQL database connection
+import dotenv from 'dotenv';// Import the 'dotenv' module to load environment variables from a .env file
 
-// Load environment variables
+
+
+
 dotenv.config();
 
-// Create PostgreSQL connection pool
 const pool = new Pool({
+  host: "localhost",
+  port: Number(process.env.POSTGRES_PORT),
   user: process.env.POSTGRES_USER,
-  host: process.env.POSTGRES_HOST || "localhost",
-  database: process.env.POSTGRES_DB,
   password: process.env.POSTGRES_PASSWORD,
-  port: Number(process.env.POSTGRES_PORT) || 5432,
+  database: process.env.POSTGRES_DB,
 });
 
-export default pool;
+
+
+
+export const connectDB = async () => {
+  try {
+    await pool.query("SELECT NOW()");
+    console.log("✅ PostgreSQL connected successfully!");
+  } catch (error) {
+    console.error("❌ Database connection failed:", error);
+    process.exit(1);
+  }
+};
+export default pool; // Export the pool instance for use in other parts of the application
