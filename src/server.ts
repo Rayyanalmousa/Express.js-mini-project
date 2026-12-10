@@ -1,6 +1,7 @@
 import app from "./app";
 import { connectDB } from "./config/database";
 
+//Server port
 const PORT = process.env.PORT || 3000;
 
 const startServer = async () => {

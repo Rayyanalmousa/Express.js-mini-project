@@ -2,6 +2,7 @@
 import bcrypt from "bcrypt";
 import pool from "../config/database";
 import jwt from "jsonwebtoken";
+import type { SignOptions } from "jsonwebtoken";
 
 // Register a new account
 export const register = async (
@@ -94,12 +95,17 @@ export const login = async (
   }
 
   // Generate JWT token sign token 
-    const token = jwt.sign(
-    { id: account.id,
-     role: account.role },
-    process.env.JWT_SECRET as string,
-    { expiresIn: "1h" }
-  );
+  const expiresIn: SignOptions["expiresIn"] =
+  (process.env.JWT_EXPIRES_IN || "1d") as SignOptions["expiresIn"];
+
+const token = jwt.sign(
+  {
+    id: account.id,
+    role: account.role
+  },
+  process.env.JWT_SECRET as string,
+  { expiresIn }
+);
 
  return {
   user: {
